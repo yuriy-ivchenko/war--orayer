@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Приклади війни, молитви та дні практики</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.5;
+      margin: 20px;
+      background: #f8f9fa;
+    }
+    h1 {
+      text-align: center;
+      color: #2c3e50;
+    }
+    .tabs {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 20px;
+      gap: 10px;
+    }
+    .tab-btn {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 6px;
+      background: #3498db;
+      color: white;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .tab-btn:hover {
+      background: #2980b9;
+    }
+    .tab-btn.active {
+      background: #2c3e50;
+    }
+    .tab-content {
+      display: none;
+    }
+    .tab-content.active {
+      display: block;
+    }
+    .card {
+      background: white;
+      padding: 15px;
+      margin: 10px 0;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    .hero {
+      font-weight: bold;
+      color: #2980b9;
+    }
+    ul {
+      margin: 5px 0 10px 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Приклади війни, молитви та практики</h1>
+
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="wars">📜 Війни</button>
+    <button class="tab-btn" data-tab="prayers">🙏 Молитви</button>
+    <button class="tab-btn" data-tab="days">🧘 Практики</button>
+  </div>
+
+  <div id="wars" class="tab-content active"></div>
+  <div id="prayers" class="tab-content"></div>
+  <div id="days" class="tab-content"></div>
+
+  <script>
+    // Дані (той самий код, що в тебе)
+    const wars = [
+      { id: 1, hero: "Давид", context: "Малий пастух переміг Голіафа, бо покладався на Бога.", reflection: "Навіть слабкий може перемогти з Господом.", reality: "Як Давид, українські воїни збивають Шахеди, зберігаючи життя." },
+      { id: 2, hero: "Ісус Навин", context: "Єрихонські стіни впали від віри і слухняності Божій.", reflection: "Перемога приходить через віру і спільну дію.", reality: "Ми руйнуємо стіни страху молитвою та єдністю." },
+      { id: 3, hero: "Гедеон", context: "Бог обрав невелику армію, щоб показати Свою силу.", reflection: "Не кількість вирішує, а Божа присутність.", reality: "Наші захисники збивають ракети навіть у меншості." },
+      { id: 4, hero: "Даниїл", context: "Вірність Богові навіть у ямі левів.", reflection: "Стійкість зберігає життя.", reality: "Незламний народ України під обстрілами." },
+      { id: 5, hero: "Неемія", context: "Відбудовував стіни з мечем і цеглою одночасно.", reflection: "Праця і захист разом.", reality: "День — робота, ніч — чергування та укриття." },
+      { id: 6, hero: "Марія, мати Ісуса", context: "Зберігала слово в серці і проходила біль.", reflection: "Навіть у стражданні можна залишатися вірним.", reality: "Матері моляться за дітей на фронті." },
+      { id: 7, hero: "Український воїн", context: "Стоїть як сучасний лицар у пікселі ММ-14.", reflection: "Мужність нагадує про Божу силу.", reality: "Вночі слухає небо і збиває Шахеди." }
+    ];
+
+    const prayers = [
+      { id: 1, title: "Молитва за захисників і захисниць", text: "Господи, збережи наших воїнів і воїнок, які вночі стоять проти темряви, проти Шахедів і ракет..." },
+      { id: 2, title: "Молитва за дітей", text: "Господи, вбережи дітей України від страху, вибухів, викрадення..." },
+      { id: 3, title: "Молитва за всіх постраждалих", text: "Господи, зціли поранених, втіш тих, хто втратив близьких..." },
+      { id: 4, title: "Молитва за ворогів", text: "Господи, зупини руки тих, хто прийшов нищити..." },
+      { id: 5, title: "Молитва за полонених", text: "Господи, пам’ятай про наших полонених воїнів..." }
+    ];
+
+    const days = [
+      { id: 1, title: "Згадай себе", warId: 1, practice: "10 хв. мовчазної медитації...", reminder: "Ти — не лише тіло чи думки...", steps: ["Сядьте зручно", "Поставте руку на серце", "Тихо промовляйте: «Я є.»", "Питайте: «Хто це усвідомлює?»"], prayerId: 1 },
+      { id: 2, title: "Прислухайся", warId: 2, practice: "5 хв. слухайте звуки довкола...", reminder: "Тиша всередині — завжди доступна.", steps: ["Сядьте прямо", "Закрийте очі", "Відзначайте кожен звук", "Поверніться до дихання"], prayerId: 2 },
+      { id: 3, title: "Дихання миру", warId: 3, practice: "5 хвилин спостерігайте за диханням...", reminder: "Ти не контроль, ти — свідок.", steps: ["Сядьте зручно", "Відчуйте вдих і видих", "Не змінюйте ритм", "Просто спостерігайте"], prayerId: 3 },
+      { id: 4, title: "Свідок думок", warId: 4, practice: "10 хв дивіться на думки...", reminder: "Думки не є тобою.", steps: ["Закрийте очі", "Помічайте думки", "Дозвольте їм зникати", "Поверніться до тиші"], prayerId: 3 },
+      { id: 5, title: "Світло в серці", warId: 5, practice: "Уявіть світло в грудях...", reminder: "Світло любові завжди доступне.", steps: ["Покладіть руку на серце", "Уявіть світло", "З кожним вдихом воно росте", "Відчуйте все тіло"], prayerId: 3 },
+      { id: 6, title: "Мужність серця", warId: 6, practice: "Згадай момент, коли треба бути сильним...", reminder: "Віра і мужність поруч.", steps: ["Сядьте спокійно", "Глибокий вдих", "Вдихайте мужність", "Помоліться"], prayerId: 4 },
+      { id: 7, title: "Надія визволення", warId: 7, practice: "Уявіть наших полонених...", reminder: "Полон — не кінець.", steps: ["Закрийте очі", "Подумайте про полонених", "Надішліть молитву", "Вдихніть надію"], prayerId: 5 }
+    ];
+
+    // Рендер
+    function render() {
+      const warsDiv = document.getElementById("wars");
+      warsDiv.innerHTML = wars.map(w => `
+        <div class="card">
+          <span class="hero">👤 ${w.hero}</span><br>
+          <b>Контекст:</b> ${w.context}<br>
+          <b>Роздуми:</b> ${w.reflection}<br>
+          <b>Реальність:</b> ${w.reality}
+        </div>`).join("");
+
+      const prayersDiv = document.getElementById("prayers");
+      prayersDiv.innerHTML = prayers.map(p => `
+        <div class="card">
+          <h3>${p.title}</h3>
+          <p>${p.text}</p>
+        </div>`).join("");
+
+      const daysDiv = document.getElementById("days");
+      daysDiv.innerHTML = days.map(d => {
+        const war = wars.find(w => w.id === d.warId);
+        const prayer = prayers.find(p => p.id === d.prayerId);
+        return `
+          <div class="card">
+            <h3>День ${d.id}: ${d.title}</h3>
+            <p><b>Практика:</b> ${d.practice}</p>
+            <p><b>Нагадування:</b> ${d.reminder}</p>
+            <ul>${d.steps.map(s => `<li>${s}</li>`).join("")}</ul>
+            <p><b>Приклад війни:</b> ${war.hero} — ${war.reflection}</p>
+            <p><b>Молитва:</b> ${prayer.title}</p>
+          </div>`;
+      }).join("");
+    }
+
+    render();
+
+    // Перемикач вкладок
+    const buttons = document.querySelectorAll(".tab-btn");
+    const contents = document.querySelectorAll(".tab-content");
+
+    buttons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        buttons.forEach(b => b.classList.remove("active"));
+        contents.forEach(c => c.classList.remove("active"));
+
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
+    });
+  </script>
+</body>
+</html>
